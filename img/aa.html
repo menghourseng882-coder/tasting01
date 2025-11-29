@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Finder Cambodia</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="aa.css">
+    <script src="aa.js" defer></script>
+   
+   
+</head>
+<body class="text-gray-800 antialiased bg-[#f3f3f3]">
+
+    <nav class="bg-black text-white py-4 px-6 fixed w-full top-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="text-2xl font-bold harvard-serif tracking-wide uppercase">
+                <span data-translate="brandName">UniFinder KH</span>
+            </div>
+            <div class="flex gap-4 items-center">
+                <button onclick="toggleLanguage()" class="border border-white px-3 py-1 rounded hover:bg-white hover:text-black transition text-sm font-bold">
+                    <span id="lang-btn">KH</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-20 bg-harvard text-white text-center px-4">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 harvard-serif leading-tight" data-translate="heroTitle">
+                Find Your Dream University
+            </h1>
+            <p class="text-lg md:text-xl mb-8 opacity-90 font-light" data-translate="heroSubtitle">
+                Discover the best academic institutions in Cambodia based on your skills and passion.
+            </p>
+            
+            <div class="bg-white p-2 rounded shadow-lg max-w-2xl mx-auto flex flex-col md:flex-row gap-2">
+                <input type="text" id="searchInput" placeholder="Search by skill (e.g. IT, Health)..." 
+                    class="flex-grow p-3 text-gray-800 outline-none rounded font-medium placeholder-gray-400" onkeyup="filterUniversities()">
+                <button onclick="filterUniversities()" class="bg-black text-white px-8 py-3 font-bold hover:bg-gray-800 transition" data-translate="searchBtn">
+                    Search
+                </button>
+            </div>
+
+            <div class="mt-8">
+                <button onclick="openQuiz()" class="bg-white text-harvard border-2 border-white px-8 py-3 font-bold hover:bg-black hover:text-white hover:border-black transition rounded-full shadow-lg animate-bounce">
+                    <span data-translate="takeQuiz">Take the Personality Quiz</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto py-10 px-4 flex flex-col md:flex-row gap-8 relative">
+        
+        <aside class="w-full md:w-1/4 h-fit sticky top-24 z-10">
+            <div class="bg-white p-6 shadow rounded border-t-4 border-harvard">
+                <h3 class="text-xl font-bold mb-4 harvard-serif" data-translate="filterTitle">Filter By</h3>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2" data-translate="locationLabel">Location</label>
+                    <select id="locationFilter" onchange="filterUniversities()" class="w-full p-2 border rounded bg-gray-50 font-medium focus:ring-2 focus:ring-harvard outline-none">
+                        <option value="all" data-translate="allLocations">All Locations</option>
+                        <option value="Phnom Penh" data-translate="phnomPenh">Phnom Penh</option>
+                        <option value="Prey Veng" data-translate="preyVeng">Prey Veng</option>
+                        <option value="Near Me" data-translate="nearMe">📍 Near Me (Simulated)</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-bold mb-2" data-translate="majorLabel">Major/Field</label>
+                    <select id="majorFilter" onchange="filterUniversities()" class="w-full p-2 border rounded bg-gray-50 font-medium focus:ring-2 focus:ring-harvard outline-none">
+                        <option value="all" data-translate="allMajors">All Majors</option>
+                        <option value="Health">Health / Medicine</option>
+                        <option value="Engineering">Engineering / IT</option>
+                        <option value="Agriculture">Agriculture</option>
+                        <option value="Business">Business / Management</option>
+                        <option value="Law">Law</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <section class="w-full md:w-3/4">
+            <div id="universityGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+            <div id="noResults" class="hidden text-center py-10 text-gray-500 font-medium">
+                <p data-translate="noResults">No universities found matching your criteria.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-black text-white text-center py-8 mt-10 border-t-4 border-harvard">
+        <p class="font-light">© 2025 University Finder Cambodia. All Rights Reserved.</p>
+    </footer>
+
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-70 z-50 flex items-center justify-center hidden-modal opacity-0 pointer-events-none transition-opacity duration-300">
+        <div class="bg-white w-full max-w-3xl mx-4 rounded-lg overflow-hidden shadow-2xl flex flex-col max-h-[90vh]">
+            <div class="bg-harvard p-4 flex justify-between items-center text-white">
+                <h2 id="modalTitle" class="text-2xl font-bold harvard-serif">University Name</h2>
+                <button onclick="closeModal()" class="text-3xl hover:text-gray-300">×</button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <img id="modalImg" src="" alt="Uni" class="w-full h-48 object-cover rounded mb-6 bg-gray-200">
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-bold text-lg mb-2 text-harvard" data-translate="about">About</h3>
+                        <p id="modalDesc" class="text-gray-600 mb-4 leading-relaxed text-sm">Description...</p>
+                        
+                        <h3 class="font-bold text-lg mb-2 text-harvard" data-translate="skills">Core Skills</h3>
+                        <div id="modalSkills" class="flex flex-wrap gap-2 mb-4"></div>
+                        
+                        <h3 class="font-bold text-lg mb-2 text-harvard" data-translate="location">Location</h3>
+                        <p id="modalLocation" class="text-gray-700">Phnom Penh</p>
+                        <a id="modalMapLink" href="#" target="_blank" class="text-blue-600 underline text-sm hover:text-blue-800 font-bold" data-translate="viewMap">View on Map</a>
+                    </div>
+
+                    <div class="bg-gray-50 p-4 rounded border border-gray-200 h-fit">
+                        <h3 class="font-bold text-lg mb-2 text-harvard" data-translate="scholarships">Scholarships</h3>
+                        
+                        <div id="scholarshipBadge" class="inline-block bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm font-bold mb-3 border border-yellow-300">
+                            Available
+                        </div>
+
+                        <button id="btnScholarship" onclick="toggleScholarships()" class="w-full border border-gray-300 bg-white text-gray-700 font-bold py-2 rounded shadow-sm hover:bg-gray-50 transition mb-2 flex justify-center items-center gap-2">
+                            <span id="btnScholarshipText">▼ Show Scholarships</span>
+                        </button>
+
+                        <div id="scholarshipContainer" class="hidden bg-white border border-gray-200 p-3 rounded mt-2">
+                            <ul id="scholarshipList" class="list-disc pl-5 text-sm text-gray-700 space-y-2 mb-2">
+                                </ul>
+                            <p class="text-xs text-red-600 font-bold" id="scholarshipLimit"></p>
+                        </div>
+
+                        <div class="border-t pt-4 space-y-3 mt-4">
+                            <a id="modalWebLink" href="#" target="_blank" class="block w-full bg-black text-white text-center py-3 rounded hover:bg-gray-800 transition font-bold text-sm">
+                                <span data-translate="visitWebsite">Visit Website</span>
+                            </a>
+
+                            <a id="modalFbLink" href="#" target="_blank" class="block w-full bg-facebook text-white text-center py-3 rounded hover:bg-blue-700 transition font-bold text-sm flex items-center justify-center gap-2">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
+                                </svg>
+                                <span data-translate="fbPage">Facebook Page</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quizModal" class="fixed inset-0 bg-white z-[60] hidden flex flex-col font-sans">
+        <div class="bg-harvard p-4 text-white flex justify-between items-center">
+            <span class="font-bold text-lg" data-translate="quizTitle">Personality & Major Assessment</span>
+            <button onclick="closeQuiz()" class="text-white font-bold px-4 py-2 hover:bg-white hover:text-harvard rounded transition" data-translate="close">Close</button>
+        </div>
+        
+        <div class="flex-grow flex items-center justify-center p-4">
+            <div class="max-w-2xl w-full bg-gray-50 p-8 rounded-lg shadow-xl border-t-4 border-black">
+                <div id="quizProgressBarContainer" class="mb-6">
+                    <div class="flex justify-between text-sm mb-1 text-gray-500 font-bold">
+                        <span data-translate="progress">Progress</span>
+                        <span id="quizProgressText">1 / 20</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div id="progressBar" class="bg-harvard h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+                    </div>
+                </div>
+
+                <div id="quizContent">
+                    </div>
+
+                <div id="quizFooter" class="flex justify-between mt-8">
+                    <button id="prevBtn" onclick="prevQuestion()" class="px-6 py-2 rounded text-gray-500 hover:bg-gray-200 disabled:opacity-30 font-bold" disabled data-translate="back">Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   
+</body>
+</html>

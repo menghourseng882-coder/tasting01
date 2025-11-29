@@ -1,0 +1,29 @@
+ 
+        /* GLOBAL FONT RESET - FORCE KANTUMRUY PRO EVERYWHERE */
+        body, button, input, select, textarea, h1, h2, h3, h4, h5, h6, p, span, a, div, li, ul {
+            font-family: "Kantumruy Pro", sans-serif !important;
+        }
+        
+        /* HARVARD STYLE OVERRIDE */
+        .harvard-serif {
+            font-family: "Merriweather", "Kantumruy Pro", serif !important;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #A51C30; 
+        }
+        .modal {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .hidden-modal {
+            opacity: 0;
+            pointer-events: none;
+        }
+   
